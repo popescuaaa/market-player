@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import hft.Transaction;
+import model.Candle;
 
 public class CSVParser {
     private String path;
-    public List<Transaction> transactions = new ArrayList<>();
+    public List<Candle> transactions = new ArrayList<>();
 
     public CSVParser(String path) {
         this.path = path;
@@ -34,7 +34,7 @@ public class CSVParser {
                 float volumeXML = Float.parseFloat(ohlcv.get(6).replace("\"", ""));
                 float volumeEUR = Float.parseFloat(ohlcv.get(7).replace("\"", ""));
 
-                this.transactions.add(new Transaction(date, openTimeNs, open, high, low, close, volumeXML, volumeEUR));
+                this.transactions.add(new Candle(date, openTimeNs, open, high, low, close, volumeXML, volumeEUR));
             }
         } catch (Exception e) {
             System.out.println(e.getMessage());

@@ -1,5 +1,5 @@
 import java.io.IOException;
-
+import model.Candle;
 import parsers.CSVParser;
 
 void main() {

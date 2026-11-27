@@ -1,6 +1,6 @@
-package hft;
+package model;
 
-public record Transaction(
+public record Candle(
     String date,
     String openTimeNs,
     float open,
@@ -9,4 +9,4 @@ public record Transaction(
     float close,
     float volumeXML,
     float volumeEUR
-) {}
+){};
