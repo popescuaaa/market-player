@@ -1,6 +1,10 @@
-JAVA ?= java
+MVN  ?= mvn
 
 .PHONY: run
+.DEFAULT_GOAL := run
 
-run:
-	$(JAVA) core/Main.java
+build:
+	$(MVN) -q clean package
+
+run: build
+	$(MVN) -q exec:java
