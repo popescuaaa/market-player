@@ -1,5 +1,4 @@
 import java.io.IOException;
-import model.Candle;
 import model.Portofolio;
 import parsers.CSVParser;
 
@@ -9,7 +8,7 @@ public class Main {
         CSVParser binance = new CSVParser(
             "data/binance_xlm_eur_may_aug_2026.csv"
         );
-        CSVParser okx = new CSVParser("data/okx_xlm_eur_may_aug_2026.csv");
+        CSVParser okx = new CSVParser("input/csv/okx_xlm_eur_may_aug_2026.csv");
 
         try {
             binance.parse();
