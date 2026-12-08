@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,7 +10,7 @@ public class Portofolio {
     private double initialAmount;
     private double accumulator = 0.0;
     private double XML2EUR;
-    private List<Exchange> exchanges;
+    private List<Exchange> exchanges = new ArrayList<>();
     private final String[] SUPPORTED_EXCHANGES = { "binance", "okx" };
 
     public Portofolio(double initialAmount, double XML2EUR) {
@@ -44,14 +45,48 @@ public class Portofolio {
         return true;
     }
 
-    public boolean executeTransaction(String direction, double volume, String exchangeID) {
+    public boolean executeTransaction(
+        String direction,
+        double volume,
+        String exchangeID
+    ) {
         switch (direction) {
-	case "BUY":
-		if (volume * this.XML2EUR > )
-		break;
-
-	default:
-		break;
+            case "BUY":
+                for (Exchange e : this.exchanges) {
+                    if (e.name() == exchangeID) {
+                        if (volume * this.XML2EUR > e.capital().get("EUR")) {
+                            return false;
+                        } else {
+                            e.capital().put(
+                                "EUR",
+                                e.capital().get("EUR") -
+                                    volume * this.XML2EUR -
+                                    e.transactionFee()
+                            );
+                            e.capital().put("XML", volume * this.XML2EUR);
+                        }
+                    }
+                }
+                break;
+            case "SELL":
+                for (Exchange e : this.exchanges) {
+                    if (e.name() == exchangeID) {
+                        if (volume > e.capital().get("XML")) {
+                            return false;
+                        } else {
+                            e.capital().put(
+                                "XML",
+                                e.capital().get("XML") -
+                                    volume -
+                                    e.transactionFee()
+                            );
+                            e.capital().put("EUR", volume * this.XML2EUR);
+                        }
+                    }
+                }
+                break;
+            default:
+                break;
         }
         return true;
     }
