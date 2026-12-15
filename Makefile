@@ -7,4 +7,4 @@ build:
 	$(MVN) -q clean package
 
 run: build
-	$(MVN) -q exec:java
+	$(MVN) -e exec:java
