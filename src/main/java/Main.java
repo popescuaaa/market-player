@@ -1,6 +1,7 @@
 import java.io.IOException;
-import model.Portofolio;
+import model.Portfolio;
 import parsers.CSVParser;
+import simulation.SimulationEngine;
 
 public class Main {
 
@@ -18,7 +19,9 @@ public class Main {
 
         System.out.println(binance.transactions.get(0).open());
 
-        Portofolio p = new Portofolio(1000.00, 0.79);
+        Portfolio p = new Portfolio(1000.00, 0.79);
         System.out.println(p.getAccumulator());
+        SimulationEngine engine = new SimulationEngine(p);
+        System.out.println(engine);
     }
 }
