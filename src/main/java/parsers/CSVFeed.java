@@ -25,7 +25,6 @@ public class CSVFeed {
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }
-
     }
 
     public Tuple<Candle, Candle> getData() {

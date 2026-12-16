@@ -8,21 +8,27 @@ import model.Portfolio;
 public class SimulationEngine {
 
     private Portfolio portofolio;
-    // private SimulationConfig config;
-    private final String[] SUPPORTED_EXCHANGES = { "binance", "okx" };
+    private SimulationConfig config;
     private Double XML2EUR = 0.79;
 
-    public SimulationEngine(Portfolio portofolio) {
-        // this.config = config;
+    public SimulationEngine(Portfolio portofolio, SimulationConfig config) {
         this.portofolio = portofolio;
-        for (String exchange : this.SUPPORTED_EXCHANGES) {
-            Map<String, Double> c = new HashMap<>() {};
+        this.config = config;
+        String[] supportedExchanges = { this.config.exchangePair().x, this.config.exchangePair().y };
+
+        for (String exchange : supportedExchanges) {
+            Map<String, Double> c = new HashMap<>() {
+            };
             c.put("EUR", this.portofolio.getInitialAmount() / 2.0);
             c.put(
-                "XML",
-                this.portofolio.getInitialAmount() / (2.0 * this.XML2EUR)
-            );
-            Exchange e = new Exchange(exchange, c, 0.001, 0.001, 0.001);
+                    "XML",
+                    this.portofolio.getInitialAmount() / (2.0 * this.XML2EUR));
+            Exchange e = new Exchange(
+                    exchange,
+                    c,
+                    this.config.transferFee(),
+                    this.config.depositFee(),
+                    this.config.withdrawalFee());
             this.portofolio.addExchange(e);
         }
     }
@@ -34,6 +40,7 @@ public class SimulationEngine {
             status += "Exchange: " + e.name() + "\n";
             status += "EUR: " + e.capital().get("EUR").toString() + "\n";
             status += "XML: " + e.capital().get("XML").toString() + "\n";
+            status += "-------------------------------- \n";
         }
         return status;
     }
